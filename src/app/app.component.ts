@@ -1,12 +1,33 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { HeroCardComponent } from './hero-card/hero-card.component';
+import { Hero } from './hero.model';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [CommonModule, HeroCardComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent {
   title = 'hero';
+
+  heroes: Hero[] = [
+    { id: 1, nome: 'Superman', potere: 'Super forza', completata: false },
+    { id: 2, nome: 'Batman', potere: 'Intelligenza', completata: false },
+    { id: 3, nome: 'Wonder Woman', potere: 'Lazo della verità', completata: false },
+    { id: 4, nome: 'Flash', potere: 'Super velocità', completata: true },
+    { id: 5, nome: 'Green Lantern', potere: 'Anello del potere', completata: false }
+  ];
+
+  markAsDone(heroId: number) {
+    const hero = this.heroes.find(h => h.id === heroId);
+    if (hero) {
+      hero.completata = true;
+    }
+  }
+
+  get totalCompleted(): number {
+    return this.heroes.filter(h => h.completata).length;
+  }
 }
