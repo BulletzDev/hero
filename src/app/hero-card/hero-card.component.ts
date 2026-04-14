@@ -1,17 +1,17 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { Hero } from '../hero.model';
+import { Hero } from '../model/hero.model';
 
 @Component({
   selector: 'app-hero-card',
-  imports: [],
+  standalone: true,
   templateUrl: './hero-card.component.html',
-  styleUrl: './hero-card.component.css'
+  styleUrls: ['./hero-card.component.css']
 })
 export class HeroCardComponent {
   @Input() hero!: Hero;
-  @Output() onMissionDone = new EventEmitter<number>();
+  @Output() onMissionDone = new EventEmitter<Hero>();
 
   notifyParent() {
-    this.onMissionDone.emit(this.hero.id);
+    this.onMissionDone.emit(this.hero);
   }
 }
