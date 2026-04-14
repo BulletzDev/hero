@@ -1,15 +1,15 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HeroCardComponent } from './hero-card/hero-card.component';
-import { Hero } from './hero.model';
+import { HeroCardComponent } from '../hero-card/hero-card.component';
+import { Hero } from '../hero.model';
 
 @Component({
   selector: 'app-root',
   imports: [CommonModule, HeroCardComponent],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  templateUrl: './hero-list.component.html',
+  styleUrl: './hero-list.component.css'
 })
-export class AppComponent {
+export class HeroList {
   title = 'hero';
 
   heroes: Hero[] = [
