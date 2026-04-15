@@ -2,11 +2,12 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HeroCardComponent } from '../hero-card/hero-card.component';
 import { Hero } from '../model/hero.model';
+import { HeroEditComponent } from '../hero-edit/hero-edit.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, HeroCardComponent],
+  imports: [CommonModule, HeroCardComponent,HeroEditComponent],
   templateUrl: './hero-list.component.html',
   styleUrls: ['./hero-list.component.css']
 })
@@ -28,4 +29,6 @@ export class HeroList {
   get totalCompleted(): number {
     return this.heroes.filter(h => h.completata).length;
   }
+
+  
 }
