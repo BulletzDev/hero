@@ -1,33 +1,37 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HeroCardComponent } from '../hero-card/hero-card.component';
 import { Hero } from '../model/hero.model';
-import { HeroEditComponent } from '../hero-edit/hero-edit.component';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { HeroService } from '../model/hero.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, HeroCardComponent,HeroEditComponent],
+  imports: [CommonModule, HeroCardComponent,RouterOutlet,RouterLink],
   templateUrl: './hero-list.component.html',
   styleUrls: ['./hero-list.component.css']
 })
 export class HeroList {
   title = 'hero';
+  @Input() savedHero!: Hero;
 
-  heroes: Hero[] = [
-    { id: 1, nome: 'Superman', potere: 'Super forza', completata: false },
-    { id: 2, nome: 'Batman', potere: 'Intelligenza', completata: false },
-    { id: 3, nome: 'Wonder Woman', potere: 'Lazo della verità', completata: false },
-    { id: 4, nome: 'Flash', potere: 'Super velocità', completata: true },
-    { id: 5, nome: 'Green Lantern', potere: 'Anello del potere', completata: false }
-  ];
+  constructor(private heroService: HeroService) {}
+
+  get heroes(): Hero[] {
+    return this.heroService.getHeroes();
+  }
 
   markAsDone(hero: Hero) {
-    hero.completata = true;
+    this.heroService.markAsDone(hero);
   }
 
   get totalCompleted(): number {
     return this.heroes.filter(h => h.completata).length;
+  }
+
+  saveHero(savedHero: Hero) {
+    this.heroService.saveHero(savedHero);
   }
 
   

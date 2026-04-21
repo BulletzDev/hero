@@ -4,3 +4,9 @@
   gap: 16px;
   padding: 20px;
 }
+
+a{
+  margin-right: 16px;
+  text-decoration: none;
+  color: #007bff;
+}

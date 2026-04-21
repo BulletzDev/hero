@@ -1,12 +1,21 @@
 <h1>Edit Hero</h1>
 <div>
     <div>
+        <label>Hero: </label>
+        <select (change)="onHeroSelect($event)">
+            <option *ngFor="let h of heroes" [value]="h.id">{{h.nome}}</option>
+        </select>
+    </div>
+    <div>
     <label>Name: </label>
-    <input (ngModel)="hero.nome" placeholder="name"/>
+    <input [(ngModel)]="hero.nome" placeholder="name"/>
   </div>
     <div>
         <label>Power: </label>
-        <input (ngModel)="hero.potere" placeholder="power"/>
+        <input [(ngModel)]="hero.potere" placeholder="power"/>
+    </div>
+    <div>
+        <button (click)="saveHero()">Save</button>
     </div>
 </div>    
-<!--not working so far-->
+
